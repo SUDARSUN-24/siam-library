@@ -211,7 +211,7 @@ export function PreviewViewer({ locale, pages, book, bookLanguage, location, ava
                 type="button"
                 data-thumb={i}
                 onClick={() => go(i)}
-                aria-label={fmt(t.viewerPage, { n: i + 1, total: slides.length })}
+                aria-label={`${label(i)} (${fmt(t.viewerPage, { n: i + 1, total: slides.length })})`}
                 aria-current={i === index ? "page" : undefined}
                 className={cn(
                   "@container relative block aspect-[5/7] w-11 overflow-hidden rounded-[3px] border bg-paper text-[10px] text-muted-foreground transition",

@@ -32,7 +32,7 @@ export function ShelfCard({ shelf, t, locale }: { shelf: Shelf; t: Dict; locale:
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="font-serif text-lg leading-snug font-semibold text-balance">{name}</span>
-          <span className="truncate text-[13px] text-white/85">{other}</span>
+          <span className="truncate text-[13px] text-white">{other}</span>
         </span>
         <ArrowRight className="mt-1 ml-auto size-5 shrink-0 text-white/85 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </span>

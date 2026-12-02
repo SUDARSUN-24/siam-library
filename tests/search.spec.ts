@@ -98,7 +98,7 @@ test("sorting is kept in the URL", async ({ page }) => {
   await page.goto("/books?shelf=A");
   await page.getByTestId("sort-select").selectOption("title");
   await expect(page).toHaveURL(/shelf=A&sort=title/);
-  const titles = await page.getByTestId("book-card").locator("h3[lang]").allInnerTexts();
+  const titles = await page.getByTestId("book-card").locator(":is(h2, h3)[lang]").allInnerTexts();
   expect(titles).toHaveLength(6);
   expect(titles[0]).toBe("Clean Code for Student Projects");
 });

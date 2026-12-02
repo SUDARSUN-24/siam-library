@@ -164,7 +164,7 @@ export function CatalogueView(props: Props) {
                 );
               })
             ) : (
-              <BookGrid books={books} t={t} locale={locale} showPhotos={showPhotos} withSidebar />
+              <BookGrid books={books} t={t} locale={locale} showPhotos={showPhotos} withSidebar headingLevel={2} />
             )
           ) : (
             <div className="rounded-xl border border-dashed border-input bg-card px-6 py-14 text-center">

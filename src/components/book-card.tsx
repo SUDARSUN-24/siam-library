@@ -14,9 +14,12 @@ type CardProps = {
   showPhotos: boolean;
   /** small sun-yellow "New" badge on the cover (home: New arrivals row) */
   isNew?: boolean;
+  /** 2 where the grid sits right under the page's h1 (no section headings in between) */
+  headingLevel?: 2 | 3;
 };
 
-export function BookCard({ book, t, locale, showPhotos, isNew }: CardProps) {
+export function BookCard({ book, t, locale, showPhotos, isNew, headingLevel = 3 }: CardProps) {
+  const Title = headingLevel === 2 ? "h2" : "h3";
   const photo = showPhotos ? book.pages[0]?.imagePath : null;
   return (
     <Link
@@ -39,9 +42,9 @@ export function BookCard({ book, t, locale, showPhotos, isNew }: CardProps) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1 px-0.5">
-        <h3 lang={book.language} className="line-clamp-2 font-serif text-[15px] leading-snug font-bold break-words hyphens-auto text-foreground group-hover:text-primary">
+        <Title lang={book.language} className="line-clamp-2 font-serif text-[15px] leading-snug font-bold break-words hyphens-auto text-foreground group-hover:text-primary">
           {book.title}
-        </h3>
+        </Title>
         <p className="line-clamp-1 text-[13px] text-muted-foreground">{book.author}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1.5 pt-1.5">
           <ShelfTag color={book.shelf.color} label={fmt(t.shelfRow, { shelf: book.shelf.code, row: book.row })} />
