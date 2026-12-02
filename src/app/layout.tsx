@@ -21,8 +21,17 @@ const serifThai = Noto_Serif_Thai({
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDict();
   return {
+    metadataBase: new URL("https://siam-library.vercel.app"),
     title: { default: `${t.siteName} — ${t.siteTagline}`, template: `%s · ${t.siteName}` },
     description: t.metaDescription,
+    openGraph: {
+      type: "website",
+      siteName: t.siteName,
+      title: `${t.siteName} — ${t.siteTagline}`,
+      description: t.metaDescription,
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Siam University Library Book Preview: Read before you borrow" }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
