@@ -6,7 +6,7 @@ import { BookCover } from "@/components/book-cover";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { db } from "@/lib/db";
-import { fmt, formatDate } from "@/lib/dict";
+import { fmt, formatDate, isOverdue } from "@/lib/dict";
 import { getDict } from "@/lib/i18n";
 
 export default async function AdminBooksPage({ searchParams }: PageProps<"/admin">) {
@@ -66,7 +66,11 @@ export default async function AdminBooksPage({ searchParams }: PageProps<"/admin
                 </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                   <StatusBadge status={b.status} t={t} locale={locale} />
-                  {borrowedNow && b.dueDate && <span>{fmt(t.dueBack, { date: formatDate(b.dueDate, locale) })}</span>}
+                  {borrowedNow && b.dueDate && (
+                    <span className={isOverdue(b.dueDate) ? "font-semibold text-borrowed" : undefined}>
+                      {fmt(isOverdue(b.dueDate) ? t.overdueSince : t.dueBack, { date: formatDate(b.dueDate, locale) })}
+                    </span>
+                  )}
                   <span>{fmt(t.shelfRow, { shelf: b.shelf.code, row: b.row })}</span>
                   <span>· {fmt(t.previewPages, { n: b._count.pages })}</span>
                 </p>

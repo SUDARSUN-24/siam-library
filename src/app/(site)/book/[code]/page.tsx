@@ -10,7 +10,7 @@ import { canViewPreview } from "@/lib/access";
 import { getViewerSession } from "@/lib/auth-session";
 import { getBookByCode, uploadUrl } from "@/lib/books";
 import { config } from "@/lib/config";
-import { categoryLabel, fmt, formatDate } from "@/lib/dict";
+import { categoryLabel, fmt, formatDate, isOverdue } from "@/lib/dict";
 import { getDict } from "@/lib/i18n";
 import { bookCodeSchema } from "@/lib/validation";
 import { categoryPath } from "@/lib/catalogue";
@@ -151,6 +151,7 @@ export default async function BookPage({ params }: PageProps<"/book/[code]">) {
                 location={location}
                 available={book.status === "AVAILABLE"}
                 dueDateLabel={book.dueDate ? formatDate(book.dueDate, locale) : null}
+                overdue={book.status !== "AVAILABLE" && isOverdue(book.dueDate)}
                 loanDays={config.loanDays}
               />
             )}
@@ -175,7 +176,7 @@ export default async function BookPage({ params }: PageProps<"/book/[code]">) {
             <p className="relative mt-3 border-t border-sun/50 pt-3 text-[13px] leading-relaxed text-muted-foreground">
               {book.status === "AVAILABLE"
                 ? fmt(t.endCounter, { days: config.loanDays })
-                : fmt(t.endBorrowedNote, { date: book.dueDate ? formatDate(book.dueDate, locale) : "—" })}
+                : fmt(isOverdue(book.dueDate) ? t.endOverdueNote : t.endBorrowedNote, { date: book.dueDate ? formatDate(book.dueDate, locale) : "—" })}
             </p>
           </div>
 

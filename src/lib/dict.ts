@@ -41,6 +41,7 @@ const en = {
   statusAvailable: "Available",
   statusBorrowed: "Borrowed",
   dueBack: "Due back {date}",
+  overdueSince: "Overdue since {date}",
   location: "Location",
   shelfRow: "Shelf {shelf} · Row {row}",
   details: "Details",
@@ -72,6 +73,7 @@ const en = {
   endWhere: "Find it at",
   endCounter: "Bring it to the circulation counter on the ground floor with your student ID card. Loans are {days} days.",
   endBorrowedNote: "This copy is on loan until {date}. Ask staff to reserve it for you.",
+  endOverdueNote: "This copy was due back on {date} and has not been returned yet. Ask staff when it will be back.",
   endRestart: "Back to cover",
 
   shelfHeading: "Shelf {code}",
@@ -296,6 +298,7 @@ const th = {
   statusAvailable: "ว่าง",
   statusBorrowed: "ถูกยืม",
   dueBack: "กำหนดคืน {date}",
+  overdueSince: "เลยกำหนดคืนตั้งแต่ {date}",
   location: "ตำแหน่ง",
   shelfRow: "ชั้น {shelf} · แถว {row}",
   details: "รายละเอียด",
@@ -327,6 +330,7 @@ const th = {
   endWhere: "หยิบได้ที่",
   endCounter: "นำหนังสือและบัตรนักศึกษามาที่เคาน์เตอร์ยืม-คืน ชั้น 1 ยืมได้ {days} วัน",
   endBorrowedNote: "เล่มนี้ถูกยืมอยู่ถึง {date} สอบถามเจ้าหน้าที่เพื่อจองได้",
+  endOverdueNote: "เล่มนี้ครบกำหนดคืนเมื่อ {date} แต่ยังไม่ได้คืน สอบถามเจ้าหน้าที่ว่าจะกลับมาเมื่อไร",
   endRestart: "กลับไปที่ปก",
 
   shelfHeading: "ชั้น {code}",
@@ -542,6 +546,11 @@ export function fmt(template: string, vars: Record<string, string | number>) {
 }
 
 /** Dates: Thai uses the Buddhist calendar (th-TH default), English uses day-month-year. */
+/** A borrowed book whose due date has passed (the loan is late, so "Due back" would point to the past). */
+export function isOverdue(dueDate: Date | string | null | undefined, now = Date.now()) {
+  return !!dueDate && new Date(dueDate).getTime() < now;
+}
+
 export function formatDate(date: Date | string, locale: Locale) {
   return new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", {
     day: "numeric",

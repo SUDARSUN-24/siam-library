@@ -18,12 +18,14 @@ type Props = {
   location: string; // "Shelf A · Row 2"
   available: boolean;
   dueDateLabel?: string | null;
+  /** borrowed and past its due date */
+  overdue?: boolean;
   loanDays: number;
 };
 
 type Slide = { kind: "cover" } | { kind: "page"; page: ViewerPage; n: number } | { kind: "end" };
 
-export function PreviewViewer({ locale, pages, book, bookLanguage, location, available, dueDateLabel, loanDays }: Props) {
+export function PreviewViewer({ locale, pages, book, bookLanguage, location, available, dueDateLabel, overdue, loanDays }: Props) {
   const t = dictionaries[locale];
   // A generated cover is shown first unless staff uploaded a photo as page 1.
   const photoCover = pages[0]?.type === "IMAGE";
@@ -148,7 +150,7 @@ export function PreviewViewer({ locale, pages, book, bookLanguage, location, ava
                   <p className="mt-1 font-sans text-[clamp(11px,3cqw,13px)] text-muted-foreground">{book.code}</p>
                 </div>
                 <p className="mt-[5cqw] text-[clamp(12px,3.4cqw,14px)] leading-relaxed text-muted-foreground">
-                  {available ? fmt(t.endCounter, { days: loanDays }) : fmt(t.endBorrowedNote, { date: dueDateLabel ?? "—" })}
+                  {available ? fmt(t.endCounter, { days: loanDays }) : fmt(overdue ? t.endOverdueNote : t.endBorrowedNote, { date: dueDateLabel ?? "—" })}
                 </p>
                 <button
                   type="button"

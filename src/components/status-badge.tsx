@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { fmt, formatDate, type Dict, type Locale } from "@/lib/dict";
+import { fmt, formatDate, isOverdue, type Dict, type Locale } from "@/lib/dict";
 
 type Props = {
   status: "AVAILABLE" | "BORROWED";
@@ -27,7 +27,7 @@ export function StatusBadge({ status, dueDate, t, locale, size = "sm", solid, cl
       <span className={cn("size-1.5 rounded-full", available ? "bg-available" : "bg-borrowed")} aria-hidden="true" />
       {available ? t.statusAvailable : t.statusBorrowed}
       {!available && dueDate && size === "lg" && (
-        <span className="font-normal opacity-90">· {fmt(t.dueBack, { date: formatDate(dueDate, locale) })}</span>
+        <span className="font-normal opacity-90">· {fmt(isOverdue(dueDate) ? t.overdueSince : t.dueBack, { date: formatDate(dueDate, locale) })}</span>
       )}
     </span>
   );
