@@ -218,7 +218,11 @@ export function PreviewViewer({ locale, pages, book, bookLanguage, location, ava
                   i === index ? "border-primary ring-2 ring-primary/40" : "border-input opacity-80 hover:opacity-100",
                 )}
               >
-                {s.kind === "cover" && <BookCover {...book} className="h-full rounded-none shadow-none" />}
+                {s.kind === "cover" && (
+                  <span className="block h-full" aria-hidden="true">
+                    <BookCover {...book} className="h-full rounded-none shadow-none" />
+                  </span>
+                )}
                 {s.kind === "page" && s.page.type === "IMAGE" && s.page.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={s.page.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
