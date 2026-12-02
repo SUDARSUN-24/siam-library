@@ -213,7 +213,6 @@ export function PreviewViewer({ locale, pages, book, bookLanguage, location, ava
                 type="button"
                 data-thumb={i}
                 onClick={() => go(i)}
-                aria-label={`${label(i)} (${fmt(t.viewerPage, { n: i + 1, total: slides.length })})`}
                 aria-current={i === index ? "page" : undefined}
                 className={cn(
                   "@container relative block aspect-[5/7] w-11 overflow-hidden rounded-[3px] border bg-paper text-[10px] text-muted-foreground transition",
@@ -243,6 +242,7 @@ export function PreviewViewer({ locale, pages, book, bookLanguage, location, ava
                 )}
                 <span className="absolute inset-x-0 bottom-0 bg-paper/90 text-center leading-[14px] font-medium">
                   {label(i)}
+                  <span className="sr-only"> ({fmt(t.viewerPage, { n: i + 1, total: slides.length })})</span>
                 </span>
               </button>
             </li>
