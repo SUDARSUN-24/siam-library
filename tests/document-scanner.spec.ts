@@ -65,23 +65,26 @@ async function mockCamera(page: Page, denied = false) {
       canvas.width = 240;
       canvas.height = 320;
       const ctx = canvas.getContext("2d")!;
-      let tick = 0;
       const draw = () => {
         ctx.fillStyle = "#393936";
         ctx.fillRect(0, 0, 240, 320);
         if (window.scannerTest.scene === "blank") return;
-        const dx = window.scannerTest.scene === "moving" ? (tick++ % 2 ? 9 : -9) : 0;
+        // A shaking hand: a new random offset on every frame. (A fixed ±9 px flip every 100 ms could
+        // line up with the scanner's 220 ms sampling on a busy machine, so it saw a "steady" page.)
+        const moving = window.scannerTest.scene === "moving";
+        const dx = moving ? Math.round(Math.random() * 32 - 16) : 0;
+        const dy = moving ? Math.round(Math.random() * 32 - 16) : 0;
         ctx.fillStyle = "#f7f1dd";
         ctx.beginPath();
-        ctx.moveTo(29 + dx, 29); ctx.lineTo(211 + dx, 38);
-        ctx.lineTo(202 + dx, 291); ctx.lineTo(34 + dx, 285);
+        ctx.moveTo(29 + dx, 29 + dy); ctx.lineTo(211 + dx, 38 + dy);
+        ctx.lineTo(202 + dx, 291 + dy); ctx.lineTo(34 + dx, 285 + dy);
         ctx.closePath(); ctx.fill();
         ctx.fillStyle = "#555";
-        for (let i = 0; i < 16; i++) ctx.fillRect(55 + dx, 80 + i * 10, 125, 2);
+        for (let i = 0; i < 16; i++) ctx.fillRect(55 + dx, 80 + i * 10 + dy, 125, 2);
       };
       draw();
-      const timer = setInterval(draw, 100);
-      const stream = canvas.captureStream(10);
+      const timer = setInterval(draw, 40);
+      const stream = canvas.captureStream(25);
       for (const track of stream.getTracks()) {
         const stop = track.stop.bind(track);
         track.stop = () => { clearInterval(timer); window.scannerTest.stops++; stop(); };
