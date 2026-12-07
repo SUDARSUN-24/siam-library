@@ -69,7 +69,7 @@ This is how the live site https://siam-library.vercel.app runs.
 | Piece | Service | Notes |
 |---|---|---|
 | App | Vercel (Next.js, serverless functions in `sin1` / Singapore — `vercel.json` `regions`) | Project `siam-library`; build = `scripts/vercel-build.mjs` (Production: `prisma migrate deploy` then `next build`), `postinstall` runs `prisma generate` |
-| Source | GitHub `SUDARSUN-24/siam-library` (private, git remote `origin`), connected to the Vercel project | Push to `main` → production deploy; any other branch → preview deploy. GitHub Pages must stay **off** (it would publish the source) |
+| Source | GitHub `SUDARSUN-24/siam-library` (public, git remote `origin`), connected to the Vercel project | Push to `main` → production deploy; any other branch → preview deploy. GitHub Pages must stay **off** (it would publish the source) |
 | Database | **Neon** project `siam-library-db-sg` (free plan, `ap-southeast-1` / Singapore), added through the Vercel Marketplace | Branch `main` = production. Same region as `sin1`, so each query is fast |
 | Preview database | Neon branch **`preview`** (child of `main`) | Its URLs are set for the Vercel **Preview** environment only |
 | Page photos | **Vercel Blob**, store `siam-library-photos` (Production) and `siam-library-photos-preview` (Preview), both **private**, `sin1` | Not reachable by URL — served only through `/api/uploads/[file]` after `canViewPreview()` |
