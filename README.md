@@ -35,4 +35,3 @@ npm run test:e2e
 - [docs/STAFF_GUIDE.md](docs/STAFF_GUIDE.md) — how library staff use the system
 - [docs/PLAN.md](docs/PLAN.md) — build phases
 - [REPORT.md](REPORT.md) — university project report
-- [CLAUDE.md](CLAUDE.md) — developer notes and rules
