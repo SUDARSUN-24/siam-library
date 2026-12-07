@@ -57,7 +57,7 @@ vercel rollback status                       # wait until it says done
 The site serves the old version within a minute. Then fix the code, test locally
 (`npm run build`, `npm run lint`, `npm run test:e2e`) and deploy again with `git push origin main`.
 A rollback does **not** undo database migrations — that is why every migration must work
-with the previous code too (CLAUDE.md, "Migrations").
+with the previous code too (docs/DEPLOYMENT.md, "Production builds apply migrations automatically").
 
 ## 4. Restore data that was deleted by mistake
 
