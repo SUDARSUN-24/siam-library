@@ -61,7 +61,7 @@ npm run db:migrate; npm run db:seed; npm run dev   # window 2: http://localhost:
 ```
 `npm run db:start` runs a real PostgreSQL server from npm, so you don't need to install
 PostgreSQL or Docker. Staff area: `/admin`. Demo logins are in
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#5-demo-logins-from-the-seed).
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#6-demo-logins-local--docker-seed-only).
 
 ## Tests
 58 end-to-end tests in Playwright. Each one runs at desktop Chrome size and at Pixel 7 phone
