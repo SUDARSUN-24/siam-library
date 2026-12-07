@@ -1,5 +1,7 @@
 # Siam University Library — Book Preview
 
+[![Tests](https://github.com/SUDARSUN-24/siam-library/actions/workflows/e2e.yml/badge.svg)](https://github.com/SUDARSUN-24/siam-library/actions/workflows/e2e.yml)
+
 Students browse the library catalogue, read a short preview of each book (cover, contents,
 introduction), see whether it is on the shelf and where, then borrow it in person.
 Staff add books, upload page photos from a phone, mark books borrowed/returned and print
