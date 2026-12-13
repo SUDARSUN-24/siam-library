@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Thai, Noto_Serif_Thai } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { getDict } from "@/lib/i18n";
 import "./globals.css";
+import { HubCounter } from "@/components/hub-counter";
 
 const plexThai = IBM_Plex_Sans_Thai({
   variable: "--font-plex-thai",
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <Toaster position="top-center" richColors />
+        <HubCounter />
       </body>
     </html>
   );

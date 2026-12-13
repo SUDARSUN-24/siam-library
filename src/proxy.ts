@@ -30,7 +30,8 @@ export function proxy(request: NextRequest) {
     "img-src 'self' blob: data:",
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    // the owner's site hub visit counter (src/components/hub-counter.tsx)
+    "connect-src 'self' https://site-hub.baan-saffron.workers.dev",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
